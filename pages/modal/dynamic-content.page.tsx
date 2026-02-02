@@ -2,7 +2,18 @@
 // SPDX-License-Identifier: Apache-2.0
 import React, { useState } from 'react';
 
-import { Box, Button, ExpandableSection, Header, Modal, Pagination, SpaceBetween, Table } from '~components';
+import {
+  Box,
+  Button,
+  ExpandableSection,
+  Header,
+  Modal,
+  Pagination,
+  Select,
+  SelectProps,
+  SpaceBetween,
+  Table,
+} from '~components';
 
 interface Item {
   id: string;
@@ -86,19 +97,51 @@ function DynamicContent() {
 }
 
 export default function () {
+  const [defaultVisible, setDefaultVisible] = useState(false);
   const [visible, setVisible] = useState(false);
   const [fitContentVisible, setFitContentVisible] = useState(false);
   const [sizeTestVisible, setSizeTestVisible] = useState(false);
-  const [testSize, setTestSize] = useState<'small' | 'medium' | 'large' | 'x-large' | 'xx-large' | 'max'>('medium');
+  const [selectedSize, setSelectedSize] = useState<SelectProps.Option>({
+    label: 'Medium (600px)',
+    value: 'medium',
+  });
+
+  const sizeOptions: SelectProps.Options = [
+    { label: 'Small (320px)', value: 'small' },
+    { label: 'Medium (600px)', value: 'medium' },
+    { label: 'Large (820px)', value: 'large' },
+    { label: 'X-Large (1000px)', value: 'x-large' },
+    { label: 'XX-Large (1200px)', value: 'xx-large' },
+    { label: 'Max', value: 'max' },
+  ];
 
   return (
     <article>
       <h1>Dynamic content modal</h1>
       <SpaceBetween size="s">
+        <Button onClick={() => setDefaultVisible(true)}>Show default modal with dynamic content</Button>
         <Button onClick={() => setVisible(true)}>Show modal with position=&quot;top&quot;</Button>
         <Button onClick={() => setFitContentVisible(true)}>Show modal with size=&quot;fit-content&quot;</Button>
         <Button onClick={() => setSizeTestVisible(true)}>Show modal with size controls</Button>
       </SpaceBetween>
+      <Modal
+        header="Default Modal"
+        visible={defaultVisible}
+        onDismiss={() => setDefaultVisible(false)}
+        closeAriaLabel="Close modal"
+        footer={
+          <Box float="right">
+            <SpaceBetween direction="horizontal" size="xs">
+              <Button variant="link" onClick={() => setDefaultVisible(false)}>
+                Cancel
+              </Button>
+              <Button variant="primary">Save</Button>
+            </SpaceBetween>
+          </Box>
+        }
+      >
+        <DynamicContent />
+      </Modal>
       <Modal
         header="Modal with position=top"
         visible={visible}
@@ -142,11 +185,11 @@ export default function () {
         </div>
       </Modal>
       <Modal
-        header={`Modal Size Demonstration - Current: ${testSize}`}
+        header={`Modal Size Demonstration - Current: ${selectedSize.label}`}
         visible={sizeTestVisible}
         onDismiss={() => setSizeTestVisible(false)}
         closeAriaLabel="Close modal"
-        size={testSize}
+        size={selectedSize.value as 'small' | 'medium' | 'large' | 'x-large' | 'xx-large' | 'max'}
         footer={
           <Box float="right">
             <SpaceBetween direction="horizontal" size="xs">
@@ -161,14 +204,12 @@ export default function () {
         <SpaceBetween size="l">
           <Box>
             <Header variant="h3">Change Modal Size</Header>
-            <SpaceBetween direction="horizontal" size="xs">
-              <Button onClick={() => setTestSize('small')}>Small</Button>
-              <Button onClick={() => setTestSize('medium')}>Medium</Button>
-              <Button onClick={() => setTestSize('large')}>Large</Button>
-              <Button onClick={() => setTestSize('x-large')}>X-Large</Button>
-              <Button onClick={() => setTestSize('xx-large')}>XX-Large</Button>
-              <Button onClick={() => setTestSize('max')}>Max</Button>
-            </SpaceBetween>
+            <Select
+              selectedOption={selectedSize}
+              onChange={({ detail }) => setSelectedSize(detail.selectedOption)}
+              options={sizeOptions}
+              placeholder="Select a size"
+            />
           </Box>
           <Box>
             <Header variant="h3">Size Options</Header>
