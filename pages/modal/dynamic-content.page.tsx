@@ -18,109 +18,126 @@ function generateItems(count: number): Item[] {
   }));
 }
 
-function DynamicContentModal({
-  visible,
-  onDismiss,
-  position,
-}: {
-  visible: boolean;
-  onDismiss: () => void;
-  position?: 'center' | 'top';
-  topOffset?: number;
-}) {
+function DynamicContent() {
   const [currentPage, setCurrentPage] = useState(1);
-  const [itemsPerPage, setItemsPerPage] = useState(1);
+  const [itemsPerPage, setItemsPerPage] = useState(5);
 
   const allItems = generateItems(25);
   const pagesCount = Math.ceil(allItems.length / itemsPerPage);
   const currentItems = allItems.slice((currentPage - 1) * itemsPerPage, currentPage * itemsPerPage);
 
   return (
-    <Modal
-      visible={visible}
-      onDismiss={onDismiss}
-      header={`Dynamic Content Modal - ${position === 'top' ? 'Top Anchored' : 'Centered'}`}
-      closeAriaLabel="Close modal"
-      size="large"
-      position={position}
-      footer={
-        <Box float="right">
-          <SpaceBetween direction="horizontal" size="xs">
-            <Button variant="link" onClick={onDismiss}>
-              Cancel
-            </Button>
-            <Button variant="primary">Save</Button>
+    <SpaceBetween size="m">
+      <Box>
+        <SpaceBetween size="s">
+          <Header variant="h3">Behavior Controls</Header>
+          <SpaceBetween direction="horizontal" size="s">
+            <Button onClick={() => setItemsPerPage(1)}>1 item/page</Button>
+            <Button onClick={() => setItemsPerPage(5)}>5 items/page</Button>
+            <Button onClick={() => setItemsPerPage(10)}>10 items/page</Button>
           </SpaceBetween>
-        </Box>
-      }
-    >
-      <SpaceBetween size="s">
+        </SpaceBetween>
+      </Box>
+
+      <ExpandableSection headerText="Additional Information" defaultExpanded={false}>
         <Box>
-          <SpaceBetween size="s">
-            <Header variant="h3">Behavior Controls</Header>
-            <SpaceBetween direction="horizontal" size="s">
-              <Button onClick={() => setItemsPerPage(1)}>1 items/page</Button>
-              <Button onClick={() => setItemsPerPage(5)}>5 items/page</Button>
-              <Button onClick={() => setItemsPerPage(15)}>10 items/page</Button>
-            </SpaceBetween>
-          </SpaceBetween>
+          <p>
+            This expandable section demonstrates how the modal handles dynamic height changes. Observe how different
+            modal configurations respond when you expand or collapse this section.
+          </p>
+          <p>
+            With <code>position=&quot;top&quot;</code>, the modal stays fixed at the top and grows downward. With{' '}
+            <code>size=&quot;fit-content&quot;</code>, the modal maintains its dimensions and content becomes
+            scrollable.
+          </p>
         </Box>
+      </ExpandableSection>
 
-        <ExpandableSection headerText="Additional Information" defaultExpanded={false}>
-          <Box>
-            <p>
-              This expandable section demonstrates how the modal handles dynamic height changes. When using top-anchored
-              positioning (position=&quot;top&quot;), the modal stays fixed at the top and grows downward, preventing
-              the disruptive jumping behavior that occurs with centered positioning.
-            </p>
-            <p>
-              The centered modal will shift vertically as this content expands or collapses, which can be jarring for
-              users. The top-anchored modal maintains its position, providing a more stable user experience.
-            </p>
-          </Box>
-        </ExpandableSection>
-
-        <Table
-          columnDefinitions={[
-            {
-              id: 'id',
-              header: 'ID',
-              cell: item => item.id,
-            },
-            {
-              id: 'name',
-              header: 'Name',
-              cell: item => item.name,
-            },
-            {
-              id: 'status',
-              header: 'Status',
-              cell: item => item.status,
-            },
-          ]}
-          items={currentItems}
-          header={<Header variant="h3">Items Table</Header>}
-          pagination={
-            <Pagination
-              currentPageIndex={currentPage}
-              pagesCount={pagesCount}
-              onChange={({ detail }) => setCurrentPage(detail.currentPageIndex)}
-            />
-          }
-        />
-      </SpaceBetween>
-    </Modal>
+      <Table
+        columnDefinitions={[
+          {
+            id: 'id',
+            header: 'ID',
+            cell: item => item.id,
+          },
+          {
+            id: 'name',
+            header: 'Name',
+            cell: item => item.name,
+          },
+          {
+            id: 'status',
+            header: 'Status',
+            cell: item => item.status,
+          },
+        ]}
+        items={currentItems}
+        header={<Header variant="h3">Items Table</Header>}
+        pagination={
+          <Pagination
+            currentPageIndex={currentPage}
+            pagesCount={pagesCount}
+            onChange={({ detail }) => setCurrentPage(detail.currentPageIndex)}
+          />
+        }
+      />
+    </SpaceBetween>
   );
 }
 
 export default function () {
   const [visible, setVisible] = useState(false);
+  const [fitContentVisible, setFitContentVisible] = useState(false);
 
   return (
     <article>
       <h1>Dynamic content modal</h1>
-      <Button onClick={() => setVisible(true)}>Show modal</Button>
-      <DynamicContentModal visible={visible} onDismiss={() => setVisible(false)} position="top" />
+      <SpaceBetween size="s">
+        <Button onClick={() => setVisible(true)}>Show modal with position=&quot;top&quot;</Button>
+        <Button onClick={() => setFitContentVisible(true)}>Show modal with size=&quot;fit-content&quot;</Button>
+      </SpaceBetween>
+      <Modal
+        header="Modal with position=top"
+        visible={visible}
+        onDismiss={() => setVisible(false)}
+        closeAriaLabel="Close modal"
+        size="large"
+        position="top"
+        footer={
+          <Box float="right">
+            <SpaceBetween direction="horizontal" size="xs">
+              <Button variant="link" onClick={() => setVisible(false)}>
+                Cancel
+              </Button>
+              <Button variant="primary">Save</Button>
+            </SpaceBetween>
+          </Box>
+        }
+      >
+        <DynamicContent />
+      </Modal>
+      <Modal
+        header="Modal with size=fit-content"
+        visible={fitContentVisible}
+        onDismiss={() => setFitContentVisible(false)}
+        closeAriaLabel="Close modal"
+        size="fit-content"
+        disableContentPaddings={true}
+        footer={
+          <Box float="right">
+            <SpaceBetween direction="horizontal" size="xs">
+              <Button variant="link" onClick={() => setFitContentVisible(false)}>
+                Cancel
+              </Button>
+              <Button variant="primary">Save</Button>
+            </SpaceBetween>
+          </Box>
+        }
+      >
+        <div style={{ width: '80vw', height: '70vh', padding: '20px', overflow: 'auto' }}>
+          <DynamicContent />
+        </div>
+      </Modal>
     </article>
   );
 }

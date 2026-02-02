@@ -76,6 +76,13 @@ $modal-z-index: 5000;
     margin-block: auto;
     margin-inline: auto;
   }
+
+  &.fit-content {
+    inline-size: fit-content;
+    max-inline-size: calc(100vw - #{awsui.$space-s} * 2);
+    block-size: fit-content;
+    max-block-size: calc(100vh - #{awsui.$space-s} * 2);
+  }
 }
 
 .container {
