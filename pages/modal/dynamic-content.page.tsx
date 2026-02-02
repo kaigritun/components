@@ -102,8 +102,8 @@ export default function () {
   const [fitContentVisible, setFitContentVisible] = useState(false);
   const [sizeTestVisible, setSizeTestVisible] = useState(false);
   const [selectedSize, setSelectedSize] = useState<SelectProps.Option>({
-    label: 'Medium (600px)',
-    value: 'medium',
+    label: 'Large (820px)',
+    value: 'large',
   });
 
   const sizeOptions: SelectProps.Options = [
@@ -129,6 +129,7 @@ export default function () {
         visible={defaultVisible}
         onDismiss={() => setDefaultVisible(false)}
         closeAriaLabel="Close modal"
+        size="large"
         footer={
           <Box float="right">
             <SpaceBetween direction="horizontal" size="xs">
