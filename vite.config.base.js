@@ -165,7 +165,7 @@ function pagesScssModulesPlugin() {
       }
 
       // Only handle relative imports from within pages/
-      if (!importer || !importer.includes('/pages/')) {
+      if (!importer || (!importer.includes('/pages/') && !importer.includes('/app/'))) {
         return null;
       }
 
@@ -214,7 +214,7 @@ export default ({
   const mode = process.env.NODE_ENV;
 
   return {
-    root: path.resolve(__dirname, 'pages'),
+    root: path.resolve(__dirname, 'pages/app'),
     mode,
     plugins: [
       react({
