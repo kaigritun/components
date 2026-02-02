@@ -88,6 +88,8 @@ function DynamicContent() {
 export default function () {
   const [visible, setVisible] = useState(false);
   const [fitContentVisible, setFitContentVisible] = useState(false);
+  const [sizeTestVisible, setSizeTestVisible] = useState(false);
+  const [testSize, setTestSize] = useState<'small' | 'medium' | 'large' | 'x-large' | 'xx-large' | 'max'>('medium');
 
   return (
     <article>
@@ -95,6 +97,7 @@ export default function () {
       <SpaceBetween size="s">
         <Button onClick={() => setVisible(true)}>Show modal with position=&quot;top&quot;</Button>
         <Button onClick={() => setFitContentVisible(true)}>Show modal with size=&quot;fit-content&quot;</Button>
+        <Button onClick={() => setSizeTestVisible(true)}>Show modal with size controls</Button>
       </SpaceBetween>
       <Modal
         header="Modal with position=top"
@@ -137,6 +140,60 @@ export default function () {
         <div style={{ width: '80vw', height: '70vh', padding: '20px', overflow: 'auto' }}>
           <DynamicContent />
         </div>
+      </Modal>
+      <Modal
+        header={`Modal Size Demonstration - Current: ${testSize}`}
+        visible={sizeTestVisible}
+        onDismiss={() => setSizeTestVisible(false)}
+        closeAriaLabel="Close modal"
+        size={testSize}
+        footer={
+          <Box float="right">
+            <SpaceBetween direction="horizontal" size="xs">
+              <Button variant="link" onClick={() => setSizeTestVisible(false)}>
+                Cancel
+              </Button>
+              <Button variant="primary">Save</Button>
+            </SpaceBetween>
+          </Box>
+        }
+      >
+        <SpaceBetween size="l">
+          <Box>
+            <Header variant="h3">Change Modal Size</Header>
+            <SpaceBetween direction="horizontal" size="xs">
+              <Button onClick={() => setTestSize('small')}>Small</Button>
+              <Button onClick={() => setTestSize('medium')}>Medium</Button>
+              <Button onClick={() => setTestSize('large')}>Large</Button>
+              <Button onClick={() => setTestSize('x-large')}>X-Large</Button>
+              <Button onClick={() => setTestSize('xx-large')}>XX-Large</Button>
+              <Button onClick={() => setTestSize('max')}>Max</Button>
+            </SpaceBetween>
+          </Box>
+          <Box>
+            <Header variant="h3">Size Options</Header>
+            <ul>
+              <li>
+                <strong>small:</strong> 320px
+              </li>
+              <li>
+                <strong>medium:</strong> 600px
+              </li>
+              <li>
+                <strong>large:</strong> 820px
+              </li>
+              <li>
+                <strong>x-large:</strong> 1000px
+              </li>
+              <li>
+                <strong>xx-large:</strong> 1200px
+              </li>
+              <li>
+                <strong>max:</strong> Variable width
+              </li>
+            </ul>
+          </Box>
+        </SpaceBetween>
       </Modal>
     </article>
   );
