@@ -26,10 +26,11 @@ export interface BaseModalProps {
 export interface ModalProps extends BaseComponentProps, BaseModalProps {
   /**
    * Sets the width of the modal. `max` uses variable width up to the
-   * largest size allowed by the design guidelines. Other sizes
-   * (`small`/`medium`/`large`) have fixed widths. `fit-content` allows
-   * developers to define dimensions within their content wrapper - the modal
-   * adapts to the specified dimensions and content beyond these bounds becomes scrollable.
+   * largest size allowed by the design guidelines. Most sizes have fixed widths:
+   * `small` (320px), `medium` (600px), `large` (820px), `x-large` (1000px),
+   * `xx-large` (1200px). `fit-content` allows developers to define dimensions
+   * within their content wrapper - the modal adapts to the specified dimensions
+   * and content beyond these bounds becomes scrollable.
    */
   size?: ModalProps.Size;
   /**
@@ -92,7 +93,7 @@ export interface ModalProps extends BaseComponentProps, BaseModalProps {
 }
 
 export namespace ModalProps {
-  export type Size = 'small' | 'medium' | 'large' | 'max' | 'fit-content';
+  export type Size = 'small' | 'medium' | 'large' | 'x-large' | 'xx-large' | 'max' | 'fit-content';
   export type Position = 'center' | 'top';
 
   export interface DismissDetail {
