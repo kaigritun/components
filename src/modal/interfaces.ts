@@ -31,6 +31,15 @@ export interface ModalProps extends BaseComponentProps, BaseModalProps {
    */
   size?: ModalProps.Size;
   /**
+   * Controls the vertical positioning behavior of the modal.
+   * * `center` (default) - Modal is vertically centered and adjusts position when content changes
+   * * `top` - Modal is anchored from the top and grows downward, preventing disruptive repositioning
+   *
+   * Use `top` positioning for modals with dynamic content (e.g., tables with pagination,
+   * expandable sections, or progressive loading) to maintain a stable position.
+   */
+  position?: ModalProps.Position;
+  /**
    * Determines whether the modal is displayed on the screen. Modals are hidden by default.
    * Set this property to `true` to show them.
    */
@@ -82,6 +91,7 @@ export interface ModalProps extends BaseComponentProps, BaseModalProps {
 
 export namespace ModalProps {
   export type Size = 'small' | 'medium' | 'large' | 'max';
+  export type Position = 'center' | 'top';
 
   export interface DismissDetail {
     reason: string;
