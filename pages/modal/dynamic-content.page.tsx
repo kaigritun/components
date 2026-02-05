@@ -107,12 +107,12 @@ export default function () {
   });
 
   const sizeOptions: SelectProps.Options = [
-    { label: 'Small (320px)', value: 'small' },
-    { label: 'Medium (600px)', value: 'medium' },
-    { label: 'Large (820px)', value: 'large' },
-    { label: 'X-Large (1000px)', value: 'x-large' },
-    { label: 'XX-Large (1200px)', value: 'xx-large' },
-    { label: 'Max', value: 'max' },
+    { label: 'small (320px)', value: 'small' },
+    { label: 'medium (600px)', value: 'medium' },
+    { label: 'large (820px)', value: 'large' },
+    { label: 'x-large (1024px)', value: 'x-large' },
+    { label: 'xx-large (1280px)', value: 'xx-large' },
+    { label: 'max', value: 'max' },
   ];
 
   return (
