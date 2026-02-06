@@ -75,3 +75,11 @@ export const createAppLayoutToolbarContext = (tokens: TokenCategory<string, Glob
     tokens,
   };
 };
+
+export const createChatBubbleContext = (tokens: TokenCategory<string, GlobalValue | ModeValue>) => {
+  return {
+    id: 'chat-bubble',
+    selector: '.awsui-context-chat-bubble',
+    tokens,
+  };
+};
