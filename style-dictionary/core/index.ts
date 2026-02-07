@@ -5,6 +5,7 @@ import { ThemeBuilder } from '@cloudscape-design/theming-build';
 import {
   createAlertContext,
   createAppLayoutToolbarContext,
+  createChatBubbleContext,
   createCompactTableContext,
   createFlashbarContext,
   createFlashbarWarningContext,
@@ -55,6 +56,7 @@ async function buildCoreOpenSource(builder: ThemeBuilder) {
   builder.addContext(
     createAppLayoutToolbarContext((await import('../visual-refresh/contexts/app-layout-toolbar.js')).tokens)
   );
+  builder.addContext(createChatBubbleContext((await import('../visual-refresh/contexts/chat-bubble.js')).tokens));
 
   return builder.build();
 }
