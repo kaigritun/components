@@ -94,9 +94,8 @@ export default function DateRangePickerCalendarPage() {
             return (
               <div style={{ insetBlockStart: `${i * 400}px`, position: 'relative' }}>
                 <Dropdown
-                  stretchWidth={true}
+                  stretchWidth={false}
                   stretchHeight={true}
-                  stretchToTriggerWidth={false}
                   open={true}
                   onDropdownClose={() => {}}
                   onMouseDown={() => {}}
