@@ -1,12 +1,13 @@
 // Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
 // SPDX-License-Identifier: Apache-2.0
-import React from 'react';
+import React, { useCallback } from 'react';
 import clsx from 'clsx';
 
 import { getAnalyticsMetadataAttribute } from '@cloudscape-design/component-toolkit/internal/analytics-metadata';
 
 import { GeneratedAnalyticsMetadataAppLayoutToolbarComponent } from '../../../app-layout-toolbar/analytics-metadata/interfaces';
 import { BuiltInErrorBoundary } from '../../../error-boundary/internal';
+import RemoteI18nProvider from '../../../i18n/providers/remote-provider';
 import VisualContext from '../../../internal/components/visual-context';
 import customCssProps from '../../../internal/generated/custom-css-properties';
 import { AppLayoutInternalProps, AppLayoutPendingState } from '../interfaces';
@@ -62,41 +63,45 @@ export const SkeletonLayout = ({
 
   const isWidgetLoaded = isWidgetReady(appLayoutState);
 
+  const loadFormatFunction = useCallback(() => Promise.reject(new Error('Not implemented')), []);
+
   return (
     <VisualContext contextName="app-layout-toolbar">
-      <div
-        {...getAnalyticsMetadataAttribute({ component: componentAnalyticsMetadata })}
-        ref={appLayoutState.rootRef as React.Ref<HTMLDivElement>}
-        data-awsui-app-layout-widget-loaded={isWidgetLoaded}
-        {...wrapperElAttributes}
-        className={wrapperElAttributes?.className ?? clsx(styles.root, testutilStyles.root)}
-        style={
-          wrapperElAttributes?.style ?? {
-            blockSize: `calc(100vh - ${appLayoutProps.placement.insetBlockStart + appLayoutProps.placement.insetBlockEnd}px)`,
-            [customCssProps.navigationWidth]: `${navigationWidth}px`,
-          }
-        }
-      >
-        <AppLayoutBeforeMainSlot {...mergedProps} />
-        <main {...mainElAttributes} className={mainElAttributes?.className ?? styles['main-landmark']}>
-          <AppLayoutTopContentSlot {...mergedProps} />
-          <div
-            {...contentWrapperElAttributes}
-            className={
-              contentWrapperElAttributes?.className ??
-              clsx(styles.main, { [styles['main-disable-paddings']]: appLayoutProps.disableContentPaddings })
+      <RemoteI18nProvider loadFormatFunction={loadFormatFunction}>
+        <div
+          {...getAnalyticsMetadataAttribute({ component: componentAnalyticsMetadata })}
+          ref={appLayoutState.rootRef as React.Ref<HTMLDivElement>}
+          data-awsui-app-layout-widget-loaded={isWidgetLoaded}
+          {...wrapperElAttributes}
+          className={wrapperElAttributes?.className ?? clsx(styles.root, testutilStyles.root)}
+          style={
+            wrapperElAttributes?.style ?? {
+              blockSize: `calc(100vh - ${appLayoutProps.placement.insetBlockStart + appLayoutProps.placement.insetBlockEnd}px)`,
+              [customCssProps.navigationWidth]: `${navigationWidth}px`,
             }
-          >
-            {contentHeader && <div {...contentHeaderElAttributes}>{contentHeader}</div>}
-            {/*delay rendering the content until registration of this instance is complete*/}
-            <div {...contentElAttributes} className={contentElAttributes?.className ?? testutilStyles.content}>
-              {registered ? <BuiltInErrorBoundary>{content}</BuiltInErrorBoundary> : null}
+          }
+        >
+          <AppLayoutBeforeMainSlot {...mergedProps} />
+          <main {...mainElAttributes} className={mainElAttributes?.className ?? styles['main-landmark']}>
+            <AppLayoutTopContentSlot {...mergedProps} />
+            <div
+              {...contentWrapperElAttributes}
+              className={
+                contentWrapperElAttributes?.className ??
+                clsx(styles.main, { [styles['main-disable-paddings']]: appLayoutProps.disableContentPaddings })
+              }
+            >
+              {contentHeader && <div {...contentHeaderElAttributes}>{contentHeader}</div>}
+              {/*delay rendering the content until registration of this instance is complete*/}
+              <div {...contentElAttributes} className={contentElAttributes?.className ?? testutilStyles.content}>
+                {registered ? <BuiltInErrorBoundary>{content}</BuiltInErrorBoundary> : null}
+              </div>
             </div>
-          </div>
-          <AppLayoutBottomContentSlot {...mergedProps} />
-        </main>
-        <AppLayoutAfterMainSlot {...mergedProps} />
-      </div>
+            <AppLayoutBottomContentSlot {...mergedProps} />
+          </main>
+          <AppLayoutAfterMainSlot {...mergedProps} />
+        </div>
+      </RemoteI18nProvider>
     </VisualContext>
   );
 };
