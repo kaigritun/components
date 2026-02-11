@@ -54,6 +54,12 @@ $modal-z-index: 5000;
   z-index: $modal-z-index;
   pointer-events: all;
 
+  // viewport - (closed app layout panel widths + 20px on each side)
+  $max-modal-size: calc(100vw - (2 * 4 * #{styles.$base-size} + #{awsui.$space-xxxl}));
+  $size-large: 820px;
+  $size-x-large: 1024px;
+  $size-xx-large: 1280px;
+
   &.small {
     max-inline-size: 320px;
   }
@@ -63,14 +69,35 @@ $modal-z-index: 5000;
   }
 
   &.large {
-    max-inline-size: 820px;
+    max-inline-size: $size-large;
   }
 
-  &.max.breakpoint-xs {
-    // viewport - (closed app layout panel widths + 20px on each side)
-    max-inline-size: calc(100vw - (2 * 4 * #{styles.$base-size} + #{awsui.$space-xxxl}));
-    margin-block: auto;
-    margin-inline: auto;
+  &.x-large {
+    max-inline-size: $size-x-large;
+  }
+
+  &.xx-large {
+    max-inline-size: $size-xx-large;
+  }
+
+  &.breakpoint-xs {
+    &.large {
+      max-inline-size: min($size-large, $max-modal-size);
+    }
+
+    &.x-large {
+      max-inline-size: min($size-x-large, $max-modal-size);
+    }
+
+    &.xx-large {
+      max-inline-size: min($size-xx-large, $max-modal-size);
+    }
+
+    &.max {
+      max-inline-size: $max-modal-size;
+      margin-block: auto;
+      margin-inline: auto;
+    }
   }
 }
 
