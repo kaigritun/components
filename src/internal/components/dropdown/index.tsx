@@ -423,8 +423,9 @@ const Dropdown = ({
 
   const referrerId = useUniqueId();
 
-  // Use flexible width sizing when not matching trigger width exactly
-  const useFlexibleWidth = !matchTriggerWidth;
+  // Use flexible width sizing via CSS when not matching trigger width exactly
+  // Disable CSS-based sizing when minWidth='trigger' without maxWidth (needs JS-based adaptive sizing)
+  const useFlexibleWidth = !matchTriggerWidth && !(minWidth === 'trigger' && maxWidth === undefined);
 
   // Compute CSS variable values for min/max width
   // These will be used by the use-flexible-width CSS class

@@ -169,17 +169,17 @@ const getWidths = ({
   const { inlineSize: triggerInlineSize } = getLogicalBoundingClientRect(triggerElement);
   const { inlineSize: requiredWidth } = getLogicalBoundingClientRect(dropdownElement);
 
-  // Calculate effective min/max widths
-  // 'max-content' uses the content's required width, undefined = no min constraint (0)
+  // Calculate effective min width
   const minWidth =
     minWidthConstraint === 'trigger'
       ? triggerInlineSize
-      : minWidthConstraint === 'max-content'
-        ? requiredWidth
+      : typeof minWidthConstraint === 'string'
+        ? requiredWidth // CSS string values use content width for JS calculations
         : typeof minWidthConstraint === 'number'
           ? minWidthConstraint
-          : 0;
+          : 0; // No constraint
 
+  // Calculate effective max width
   const maxWidth =
     maxWidthConstraint === 'trigger'
       ? triggerInlineSize

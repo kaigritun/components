@@ -169,7 +169,7 @@ const InternalMultiselect = React.forwardRef(
           }
           open={multiselectProps.isOpen}
           minWidth={expandToViewport ? undefined : 'trigger'}
-          maxWidth={getBreakpointValue('xxs')}
+          maxWidth={`max(100%, ${getBreakpointValue('xxs')}px)`}
           trigger={trigger}
           header={filter}
           footer={
